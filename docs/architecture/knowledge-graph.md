@@ -1,28 +1,24 @@
-# Trade Panel Knowledge Graph
+# Trade Panel Knowledge Graph — Future UI
 
 ~~~mermaid
 flowchart TD
-  USER[Authenticated Partner User]
-  USER --> ORG[Active Organization]
-  ORG --> ROLES[Trade Roles]
-  ROLES --> DASH[Partner Dashboard]
-  DASH --> REL[Relationships]
-  DASH --> OFFERS[Offers]
-  DASH --> OPP[Opportunities]
-  OPP --> MATCH[Matches]
-  DASH --> ATTR[Referrals / Attribution]
-  ATTR --> COMM[Commission Status]
-  DASH --> PERF[Performance]
-  DASH --> NOTIF[Notifications]
-  OFFERS --> CORE[Core Product Reference]
-  MATCH --> ORDER[Order Reference]
-  COMM --> FIN[Financial Posting Reference]
+  USER[عضو دارای هویت مرکزی]
+  USER --> SSO[Core SSO در آینده]
+  SSO --> ORG[سازمان و نقش مجاز]
+  ORG --> DASH[Trade Workspace]
+  DASH --> NEED[نیاز خرید]
+  NEED --> TENDER[Tender / RFQ]
+  DASH --> BIDS[پیشنهادهای تأمین]
+  BIDS --> EVAL[مقایسه قابل توضیح]
+  EVAL --> AWARD[نتیجه واگذاری]
+  AWARD --> CONTRACT[قرارداد تأمین]
+  CONTRACT --> ORDER[Reference سفارش در Business]
+  CONTRACT --> SERVICE[Reference عملیات در Service]
 ~~~
 
 ## قواعد نمایش
 
-- پنل فقط داده‌ای را نمایش می‌دهد که Trade API برای سازمان فعال و نقش کاربر مجاز کرده است.
-- داده مشتری، قیمت اختصاصی، حاشیه سود و قرارداد شریک دیگر قابل مشاهده نیست.
-- وضعیت سفارش، کمیسیون و تسویه باید از سرویس مالک خوانده شود؛ UI وضعیت را حدس نمی‌زند.
-- تغییرات مهم باید تاریخچه actor/time و نتیجه API داشته باشند.
-- رابط پنل مالک محاسبه نهایی مبلغ یا تعیین فروشنده رسمی نیست.
+- این نمودار target future است؛ UI فعلی وجود ندارد.
+- داده پیشنهاد رقبا فقط در scope مجاز و طبق محرمانگی نمایش داده می‌شود.
+- پنل وضعیت فاکتور، پرداخت، موجودی یا تحویل را حدس نمی‌زند؛ سرویس مالک مرجع است.
+- SSO و capabilityها باید قبل از فعال‌سازی آماده و تست شوند.

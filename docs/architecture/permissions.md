@@ -1,14 +1,21 @@
-# Trade Panel Authorization
+# Trade Panel Permissions — Future
 
-## نقش‌های قابل نمایش
+مجوزها صرفاً نمونه‌های هدف هستند و در فاز فعلی قابل استفاده نیستند.
 
-پنل نقش‌های تجاری فعال کاربر را از Trade API دریافت می‌کند؛ فهرست ثابت در UI مرجع مجوز نیست.
+- trade.workspace.access
+- trade.requirement.create / trade.requirement.read
+- trade.tender.create / trade.tender.manage
+- trade.bid.submit / trade.bid.read
+- trade.bid.evaluate
+- trade.award.decide
+- trade.contract.manage
+- trade.supplier.qualify
+- trade.audit.read
 
 ## قواعد
 
-- انتخاب سازمان فعال فقط از سازمان‌های عضو مجاز.
-- عملیات بر اساس role assignment و scope از API بررسی می‌شود.
-- یک نقش ممکن است فقط روی دسته کالا، منطقه یا رابطه خاص معتبر باشد.
-- مشاهده مشتری، قیمت اختصاصی، کمیسیون و قرارداد نیازمند scope جداگانه است.
-- درخواست‌های write باید actor، organization، resource، idempotency key و correlation ID داشته باشند.
-- پنل نباید permission را از local state یا query parameter معتبر فرض کند.
+- مجوز در Trade API enforce می‌شود.
+- سازمان و scope فعال از Core Identity/Membership می‌آیند.
+- پیشنهاد رقبا محرمانه است و فقط برای ارزیاب مجاز قابل مشاهده است.
+- پنل هرگز مجوز را از نام نقش یا شناسه ارسالی مرورگر استنتاج نمی‌کند.
+- فعال‌سازی نیازمند permission review و تست tenant isolation است.
